@@ -1,18 +1,28 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zenith — study with Noah</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zenith — Learn from your notes</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<main>
-<header><h1><i>Z</i>ZEN<b>ITH</b></h1><div class="row" id="tools"></div></header>
-<div id="app"></div>
-</main>
-<div id="toast" role="status" hidden></div>
-<script src="script.js"></script>
-</body>
-</html>
+<link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header class="top"><h1><a href="#home"><i>Z</i>ZEN<b>ITH</b></a></h1><nav><a href="#home">Home</a><a href="#features">Features</a><a href="#how">How it works</a><a class="btn pri" href="#app">Open app</a><div class="row" id="tools"></div></nav></header>
+<div data-page="home" hidden>
+<section class="split">
+<div class="rv"><p class="eyebrow">AI study companion</p><h2 class="big">Your notes.<span>Now a personal tutor.</span></h2>
+<p class="mute">Zenith turns your PDFs into conversations, quizzes, viva practice and a study plan, guided by Noah.</p>
+<div class="row"><a class="btn pri" href="#app">Get started free →</a><a class="btn" href="#how">See how it works</a></div></div>
+<div class="rv"><svg class="orbit" viewBox="0 0 400 360" role="img" aria-label="Study loop: upload, ask, quiz, viva, revise">
+<circle class="ring" cx="200" cy="185" r="145"/><circle class="ring slow" cx="200" cy="185" r="95"/>
+<circle class="core" cx="200" cy="185" r="55"/><text class="z" x="200" y="203">Z</text><g transform="translate(200 40)"><g class="float" style="animation-delay:-0s"><rect x="-48" y="-19" width="96" height="38" rx="19"/><text y="5">Upload</text></g></g><g transform="translate(345 140)"><g class="float" style="animation-delay:-1s"><rect x="-48" y="-19" width="96" height="38" rx="19"/><text y="5">Ask</text></g></g><g transform="translate(300 310)"><g class="float" style="animation-delay:-2s"><rect x="-48" y="-19" width="96" height="38" rx="19"/><text y="5">Quiz</text></g></g><g transform="translate(100 310)"><g class="float" style="animation-delay:-3s"><rect x="-48" y="-19" width="96" height="38" rx="19"/><text y="5">Viva</text></g></g><g transform="translate(55 140)"><g class="float" style="animation-delay:-4s"><rect x="-48" y="-19" width="96" height="38" rx="19"/><text y="5">Revise</text></g></g></svg></div></section>
+<div class="stats glass rv"><div><b>6</b>study tools</div><div><b>3</b>difficulty levels</div><div><b>₹0</b>to start</div></div>
+<section><p class="eyebrow">Features</p><h2>Everything works together.</h2><div class="grid"><article class="glass rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Ask Noah</h3><p class="mute">Chat with answers drawn from your own PDFs.</p></article><article class="glass rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h13v13H7z M4 7v14h13"/></svg><h3>Flashcards</h3><p class="mute">Tap to flip. Three difficulty levels.</p></article><article class="glass rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><h3>Smart quizzes</h3><p class="mute">Instant score with the reason behind it.</p></article></div><p><a href="#features">View all features →</a></p></section><section class="cta glass rv"><h2>Your next study session starts with one PDF.</h2><a class="btn pri" href="#app">Start studying →</a></section>
+</div>
+<div data-page="features" hidden>
+<section class="head rv"><p class="eyebrow">Features</p><h2 class="big">One place.<span>Every way to practise.</span></h2></section>
+<div class="grid"><article class="glass rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Ask Noah</h3><p class="mute">Chat with answers drawn from your own PDFs.</p></article><article class="glass rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h13v13H7z M4 7v14h13"/></svg><h3>Flashcards</h3><p class="mute">Tap to flip. Three difficulty levels.</p></article><article class="glass rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><h3>Smart quizzes</h3><p class="mute">Instant score with the reason behind it.</p></article><article class="glass rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v9H9z M5 11c0 9 14 9 14 0 M12 18v3"/></svg><h3>AI viva</h3><p class="mute">Answer in your words and get marks plus a follow-up.</p></article><article class="glass rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4z M4 10h16 M8 3v5 M16 3v5"/></svg><h3>Study planner</h3><p class="mute">A dated plan with calendar reminders.</p></article><article class="glass rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M9 11h7 M9 15h7"/></svg><h3>Printable notes</h3><p class="mute">Key points, flowcharts and source pages.</p></article></div><section class="cta glass rv"><h2>Your next study session starts with one PDF.</h2><a class="btn pri" href="#app">Start studying →</a></section>
+</div>
+<div data-page="how" hidden>
+<section class="head rv"><p class="eyebrow">How it works</p><h2 class="big">Four steps.<span>From reading to remembering.</span></h2></section><ol class="line"><li class="glass rv"><h3>Upload your material</h3><p class="mute">Notes, past tests and exam papers as text PDFs, up to 10 MB.</p></li><li class="glass rv"><h3>Ask and understand</h3><p class="mute">Noah answers from your files and says when something is missing.</p></li><li class="glass rv"><h3>Test yourself</h3><p class="mute">Flashcards, quizzes and viva show where you are weak.</p></li><li class="glass rv"><h3>Revise on time</h3><p class="mute">Get a plan up to your exam date and add reminders to your calendar.</p></li></ol><section><h2>Questions, answered.</h2><details class="glass rv"><summary>Who is Noah?</summary><p class="mute">Your AI study guide inside Zenith.</p></details><details class="glass rv"><summary>Can the AI be wrong?</summary><p class="mute">Yes. Noah checks each answer twice, but verify important facts with your book.</p></details><details class="glass rv"><summary>Do scanned PDFs work?</summary><p class="mute">Not yet. The PDF needs selectable text.</p></details><details class="glass rv"><summary>Why is the first login slow?</summary><p class="mute">The free server sleeps when idle and can take about a minute to wake.</p></details></section><section class="cta glass rv"><h2>Your next study session starts with one PDF.</h2><a class="btn pri" href="#app">Start studying →</a></section>
+</div>
+<div data-page="app" hidden><div id="app"></div></div>
+<footer class="mute">ZENITH · Learn it. Test it. Remember it.</footer>
+</main><div id="toast" role="status" hidden></div><script src="script.js"></script></body></html>
