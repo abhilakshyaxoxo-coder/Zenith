@@ -34,7 +34,7 @@ const input = (placeholder, type="text", extra={}) => h("input",{placeholder,typ
 const panel = (...kids) => h("section",{className:"glass"},...kids);
 
 function theme(t){ document.documentElement.dataset.theme=t; store.set("theme",t); }
-theme(store.get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+theme(store.get("theme") || "dark");
 function logout(){ token=null; state={chat:[]}; store.set("token",null); render(); }
 
 function authView(){
@@ -187,36 +187,16 @@ function render(){
   $("app").replaceChildren(h("nav",{className:"glass"},Object.keys(views).map(k=>h("button",{textContent:k,onclick:()=>{tab=k;show()}}))),h("div",{id:"view"}));
   show();
 }
-
-// ---------- landing page ----------
-const signIn = authView;
-authView = () => {
-  const link = (text, id, cls="") => h("a",{href:"#"+id,textContent:text,className:cls});
-  const cards = list => h("div",{className:"grid"},list.map(([t,d])=>h("div",{className:"glass"},h("h3",{textContent:t}),h("p",{className:"mute",textContent:d}))));
-  const title = (small, big, id) => [h("h2",{id,textContent:big}),h("div",{className:"eyebrow",textContent:small})].reverse();
-  const mascot = h("img",{src:"noah.png",alt:"Noah"});
-  mascot.onerror = () => mascot.remove();
-  return h("div",{},
-    h("div",{className:"links"},link("How it works","how"),link("Features","features"),link("Sign in","start")),
-    h("section",{className:"hero"},mascot,
-      h("div",{className:"eyebrow",textContent:"Learn it. Test it. Remember it."}),
-      h("h2",{},"Learn from your notes.",h("span",{textContent:"Remember by testing."})),
-      h("p",{textContent:"Meet Noah, your AI study guide. Upload your PDFs and turn them into lessons, quizzes, viva practice and a study plan."}),
-      h("div",{className:"row"},link("Meet Noah →","start","btn pri"),link("Explore how it works","how","btn"))),
-    h("section",{},title("How it works","Three steps. One place.","how"),
-      cards([["1. Upload","Add notes, past tests and exam papers as PDFs."],["2. Practise","Chat, flip flashcards, take quizzes and answer viva questions."],["3. Revise","Get a plan up to your exam date with calendar reminders."]])),
-    h("section",{},title("Features","Everything works together.","features"),
-      cards([["Ask Noah","Answers grounded in your own material."],["Quiz and viva","Three levels, with feedback on every answer."],["Smart notes","Key points, flowcharts and source pages, ready to print."],["Sources","Web links and video search when you want more."]])),
-    h("section",{},title("See it in action","Ask, answer, improve.","demo"),
-      h("div",{className:"glass"},h("p",{className:"eyebrow",textContent:"Example session"}),
-        h("div",{className:"msg me",textContent:"What happens in the compression stroke?"}),
-        h("div",{className:"msg",textContent:"Both valves stay closed while the piston moves up, squeezing the charge. Want a quick quiz on it?"}))),
-    h("section",{},title("The study loop","From reading to remembering.","loop"),
-      h("div",{className:"loop"},["Upload","Understand","Ask","Practise","Explain","Revise"].map((t,i)=>h("div",{className:"glass"},h("b",{textContent:"0"+(i+1)}),h("span",{textContent:t}))))),
-    h("section",{},title("FAQ","Questions, answered.","faq"),
-      [["Who is Noah?","Noah is your AI study guide inside Zenith."],["What can I upload?","Text-based PDFs up to 10 MB: notes, past tests and exam papers. Scanned photos do not work yet."],["Can the AI be wrong?","Yes. Noah checks each answer a second time, but verify important facts with your book."],["Why is the first request slow?","The free server sleeps when idle and can take about a minute to wake up."]]
-        .map(([q,a])=>h("details",{className:"glass"},h("summary",{textContent:q}),h("p",{className:"mute",textContent:a})))),
-    h("div",{id:"start"},signIn()),
-    h("footer",{className:"mute",textContent:"ZENITH · Learn it. Test it. Remember it."}));
-};
 render();
+
+// ---------- pages, scroll animation ----------
+function route(){
+  const names=["home","features","how","app"], id=location.hash.slice(1), page=names.includes(id)?id:"home";
+  document.querySelectorAll("[data-page]").forEach(el=>el.hidden=el.dataset.page!==page);
+  document.querySelectorAll(".top nav a").forEach(a=>a.ariaCurrent=String(a.hash==="#"+page));
+  scrollTo(0,0);
+}
+document.documentElement.classList.add("js");
+addEventListener("hashchange",route); route();
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");seen.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".rv").forEach(el=>seen.observe(el));
