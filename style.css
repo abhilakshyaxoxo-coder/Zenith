@@ -1,0 +1,28 @@
+:root{--bg:#e8f0ef;--ink:#102a30;--mute:#4d6a70;--glass:rgba(255,255,255,.55);--line:rgba(255,255,255,.8);--pri:#0b6e69;--on:#fff;--hi:#ffd166;--a:#8fd8cc;--b:#ffd9a0;color-scheme:light}
+[data-theme=dark]{--bg:#0d1b24;--ink:#e6f4f1;--mute:#9bbab8;--glass:rgba(32,56,68,.5);--line:rgba(160,220,215,.18);--pri:#5ed3c3;--on:#06211f;--a:#14645f;--b:#6b4a1d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 5%,var(--a),transparent 45%),radial-gradient(circle at 95% 80%,var(--b),transparent 40%),var(--bg) fixed}
+main{max-width:760px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font:700 1.9rem Georgia,serif;margin:0}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 30px rgba(0,40,50,.12)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px;position:sticky;top:0;z-index:2}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:var(--glass);padding:9px 14px}
+button{cursor:pointer;white-space:nowrap}
+button.pri,nav button[aria-current=true]{background:var(--pri);color:var(--on)}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+input,textarea,select{max-width:100%;border-color:var(--mute)}
+textarea{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.grow{flex:1;min-width:150px}
+.msg{padding:10px 14px;border-radius:16px;margin:8px 0;white-space:pre-wrap;background:var(--glass);width:fit-content;max-width:90%}
+.me{margin-left:auto;background:var(--pri);color:var(--on)}
+.card{cursor:pointer;min-height:110px;display:grid;place-items:center;text-align:center;width:100%;white-space:normal}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;white-space:normal}
+.flow div{border:2px solid var(--pri);border-radius:12px;padding:8px;text-align:center}
+.flow div+div{margin-top:24px;position:relative}
+.flow div+div::before{content:"↓";position:absolute;top:-26px;left:50%}
+.mute{color:var(--mute)}a{color:var(--pri)}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;text-align:center;background:var(--ink);color:var(--bg);padding:10px;border-radius:12px}
+@media print{header,nav,.noprint,#toast{display:none!important}body{background:#fff;color:#000}.glass{box-shadow:none;border:0;background:none}}
