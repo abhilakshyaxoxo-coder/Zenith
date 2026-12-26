@@ -1,4 +1,4 @@
-const API = location.protocol.startsWith("http") ? "" : "http://127.0.0.1:8000";
+const API = "https://YOUR-APP.onrender.com";   // apna Render URL, aakhir mein / nahi
 const store = {get:k=>{try{return localStorage.getItem(k)}catch{return null}}, set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
 let token = store.get("token"), tab = "Chat", state = {chat:[]};
 
