@@ -10,10 +10,10 @@ from langchain_core.embeddings import Embeddings
 
 class FastEmbedEmbeddings(Embeddings):
     def __init__(self, model_name):
-        self.model = TextEmbedding(model_name)
+        self.model = TextEmbedding(model_name, threads=1)
 
     def embed_documents(self, texts):
-        return [v.tolist() for v in self.model.embed(texts)]
+        return [v.tolist() for v in self.model.embed(texts, batch_size=4)]
 
     def embed_query(self, text):
         return next(iter(self.model.query_embed(text))).tolist()
